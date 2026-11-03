@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learn Tailwind CSS: Layout</title>
+    <link rel="stylesheet" href="assets/app.css" />
+  </head>
+  <body class="min-h-dvh font-display">
+    <!-- Stage 2.7: application shell. One column on phones, sidebar from lg up. -->
+    <div class="grid min-h-dvh grid-rows-[auto_1fr_auto] lg:grid-cols-[16rem_1fr] lg:grid-rows-[auto_1fr]">
+      <header class="flex items-center justify-between border-b border-slate-200 px-4 py-3 lg:col-span-2 dark:border-slate-800">
+        <a href="index.html" class="font-bold text-brand-600 dark:text-brand-500">learn-tailwindcss</a>
+        <span class="text-xs text-slate-500">Stage 2: layout</span>
+      </header>
+
+      <nav aria-label="Sections" class="order-last border-t border-slate-200 p-4 lg:order-none lg:border-t-0 lg:border-r dark:border-slate-800">
+        <ul class="flex gap-2 overflow-x-auto text-sm lg:flex-col">
+          <li><a href="#stats" class="block rounded-lg px-3 py-2 whitespace-nowrap hover:bg-slate-100 dark:hover:bg-slate-800">Stats grid</a></li>
+          <li><a href="#pricing" class="block rounded-lg px-3 py-2 whitespace-nowrap hover:bg-slate-100 dark:hover:bg-slate-800">Subgrid cards</a></li>
+          <li><a href="#media" class="block rounded-lg px-3 py-2 whitespace-nowrap hover:bg-slate-100 dark:hover:bg-slate-800">Media object</a></li>
+          <li><a href="states.html" class="block rounded-lg px-3 py-2 whitespace-nowrap hover:bg-slate-100 dark:hover:bg-slate-800">Next: states</a></li>
+        </ul>
+      </nav>
+
+      <main class="space-y-12 p-4 sm:p-6 lg:p-8">
+        <!-- Stage 2.6: responsive stats grid, 1 -> 2 -> 4 columns -->
+        <section id="stats" aria-labelledby="stats-title">
+          <h1 id="stats-title" class="text-2xl font-bold tracking-tight">Service health</h1>
+          <dl class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="surface p-5">
+              <dt class="text-xs font-medium tracking-wider text-slate-500 uppercase">Requests</dt>
+              <dd class="mt-1 text-2xl font-bold tabular-nums">12,849,204</dd>
+            </div>
+            <div class="surface p-5">
+              <dt class="text-xs font-medium tracking-wider text-slate-500 uppercase">P99 latency</dt>
+              <dd class="mt-1 text-2xl font-bold tabular-nums">14.2 ms</dd>
+            </div>
+            <div class="surface p-5">
+              <dt class="text-xs font-medium tracking-wider text-slate-500 uppercase">Error rate</dt>
+              <dd class="mt-1 text-2xl font-bold tabular-nums">0.0012%</dd>
+            </div>
+            <div class="surface p-5">
+              <dt class="text-xs font-medium tracking-wider text-slate-500 uppercase">Workers</dt>
+              <dd class="mt-1 text-2xl font-bold tabular-nums">64 / 64</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Stage 2.8: subgrid keeps title, price and button rows aligned across cards -->
+        <section id="pricing" aria-labelledby="pricing-title">
+          <h2 id="pricing-title" class="text-xl font-bold tracking-tight">Plans</h2>
+          <div class="mt-4 grid gap-4 md:grid-cols-3 md:grid-rows-[auto_1fr_auto]">
+            <article class="surface row-span-3 grid grid-rows-subgrid gap-3 p-5">
+              <h3 class="font-semibold">Hobby</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400">One project.</p>
+              <a href="#" class="rounded-lg bg-slate-900 px-4 py-2 text-center text-sm font-medium text-white dark:bg-slate-100 dark:text-slate-900">Start free</a>
+            </article>
+            <article class="surface row-span-3 grid grid-rows-subgrid gap-3 p-5 ring-2 ring-brand-500">
+              <h3 class="font-semibold">Team</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Unlimited projects, shared design tokens, review apps for every pull request and priority builds.</p>
+              <a href="#" class="rounded-lg bg-brand-600 px-4 py-2 text-center text-sm font-medium text-white hover:bg-brand-700">Choose Team</a>
+            </article>
+            <article class="surface row-span-3 grid grid-rows-subgrid gap-3 p-5">
+              <h3 class="font-semibold">Enterprise</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400">SSO and audit logs.</p>
+              <a href="#" class="rounded-lg bg-slate-900 px-4 py-2 text-center text-sm font-medium text-white dark:bg-slate-100 dark:text-slate-900">Contact sales</a>
+            </article>
+          </div>
+        </section>
+
+        <!-- Stage 2 exercise solution: media object that stacks on phones -->
+        <section id="media" aria-labelledby="media-title">
+          <h2 id="media-title" class="text-xl font-bold tracking-tight">Media object</h2>
+          <div id="exercise-2" class="surface mt-4 flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
+            <div class="aspect-video w-full shrink-0 rounded-xl bg-linear-to-br from-brand-500 to-brand-700 sm:w-48"></div>
+            <div class="min-w-0">
+              <h3 class="truncate font-semibold">Release notes for the build pipeline with a very long title that truncates</h3>
+              <p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">
+                The image keeps a 16:9 box before it loads, so nothing below it jumps. On small screens the
+                card stacks; from the sm breakpoint the image sits beside the text at a fixed width.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

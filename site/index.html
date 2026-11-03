@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learn Tailwind CSS: Starter</title>
+    <link rel="stylesheet" href="assets/app.css" />
+  </head>
+  <body class="min-h-dvh font-display">
+    <!-- Stage 1: page shell and navigation -->
+    <header class="border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80">
+      <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3" aria-label="Main">
+        <a href="index.html" class="text-lg font-bold tracking-tight text-brand-600 dark:text-brand-500">learn-tailwindcss</a>
+        <ul class="flex gap-1 text-sm font-medium">
+          <li><a href="index.html" aria-current="page" class="rounded-lg bg-brand-50 px-3 py-1.5 text-brand-700 dark:bg-slate-800 dark:text-brand-100">Basics</a></li>
+          <li><a href="layout.html" class="rounded-lg px-3 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800">Layout</a></li>
+          <li><a href="states.html" class="rounded-lg px-3 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800">States</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="mx-auto max-w-5xl space-y-10 px-4 py-10">
+      <section>
+        <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Utility classes, one property at a time</h1>
+        <p class="mt-2 max-w-prose text-slate-600 dark:text-slate-400">
+          Every class on this page maps to one or two CSS declarations. Open the compiled
+          <code class="rounded bg-slate-200 px-1 font-mono text-sm dark:bg-slate-800">assets/app.css</code>
+          and search for any class name to see the rule it produced.
+        </p>
+      </section>
+
+      <!-- Stage 1.4: the profile card, walked through line by line in the README -->
+      <article id="profile-card" class="mx-auto max-w-sm p-6 surface transition hover:-translate-y-0.5 hover:shadow-lg">
+        <div class="flex items-center gap-4">
+          <div class="grid size-12 place-items-center rounded-full bg-brand-600 text-lg font-bold text-white ring-4 ring-brand-100 dark:ring-brand-700/40">
+            ER
+          </div>
+          <div>
+            <h2 class="text-base font-semibold tracking-tight">Elena Rostova</h2>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Principal Systems Architect</p>
+          </div>
+        </div>
+        <p class="mt-4 text-sm/relaxed text-slate-600 dark:text-slate-300">
+          Designs fault-tolerant services and low-latency data pipelines.
+        </p>
+        <div class="mt-5 flex items-center justify-between border-t border-slate-200 pt-4 dark:border-slate-800">
+          <span class="font-mono text-xs text-brand-600 dark:text-brand-500">node-04</span>
+          <button type="button" class="rounded-lg bg-brand-600 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brand-700">
+            View telemetry
+          </button>
+        </div>
+      </article>
+
+      <!-- Stage 1 exercise solution: a notification banner -->
+      <aside id="exercise-1" role="status" class="flex items-start gap-3 rounded-xl border border-status-warn/40 bg-status-warn/10 p-4 text-sm">
+        <span aria-hidden="true" class="mt-1 size-2.5 shrink-0 rounded-full bg-status-warn"></span>
+        <p><strong class="font-semibold">Maintenance window:</strong> deploys pause Saturday 02:00-03:00 UTC.</p>
+      </aside>
+    </main>
+  </body>
+</html>

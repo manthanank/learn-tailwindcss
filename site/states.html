@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learn Tailwind CSS: States</title>
+    <link rel="stylesheet" href="assets/app.css" />
+  </head>
+  <body class="min-h-dvh font-display">
+    <main class="mx-auto max-w-5xl space-y-12 px-4 py-10">
+      <header>
+        <a href="index.html" class="text-sm font-medium text-brand-600 hover:underline dark:text-brand-500">&larr; Back to basics</a>
+        <h1 class="mt-2 text-3xl font-extrabold tracking-tight">Variants and states</h1>
+      </header>
+
+      <!-- Stage 3.3: group. Hovering or focusing the link restyles its children. -->
+      <section aria-labelledby="group-title">
+        <h2 id="group-title" class="text-xl font-bold">group-*</h2>
+        <a href="#group-title" class="group mt-4 block max-w-md surface p-6 transition hover:border-brand-500 focus-visible:border-brand-500">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-brand-600 dark:text-brand-500">DOCS-01</span>
+            <svg aria-hidden="true" class="size-4 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-brand-600 group-focus-visible:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+          <h3 class="mt-3 text-lg font-semibold group-hover:text-brand-700 dark:group-hover:text-brand-100">API authentication</h3>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Issue, rotate and revoke access tokens.</p>
+        </a>
+      </section>
+
+      <!-- Stage 3.4: peer. A floating label driven by the input's state. -->
+      <section aria-labelledby="peer-title">
+        <h2 id="peer-title" class="text-xl font-bold">peer-*</h2>
+        <div class="relative mt-4 max-w-sm">
+          <input type="email" id="email" placeholder=" " required
+            class="peer block w-full rounded-lg border border-slate-300 bg-white px-4 pt-6 pb-2 text-sm focus:border-brand-500 focus:outline-hidden user-invalid:border-status-fail dark:border-slate-700 dark:bg-slate-900" />
+          <label for="email"
+            class="pointer-events-none absolute top-4 left-4 origin-left -translate-y-3 scale-75 text-sm text-slate-500 transition peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-3 peer-focus:scale-75 peer-focus:text-brand-600">
+            Work email
+          </label>
+          <p class="mt-1 hidden text-xs text-status-fail peer-user-invalid:block">Enter a valid email address.</p>
+        </div>
+      </section>
+
+      <!-- Stage 3.5: has-*. The parent reacts to the checked radio inside it. -->
+      <section aria-labelledby="has-title">
+        <h2 id="has-title" class="text-xl font-bold">has-*</h2>
+        <fieldset class="mt-4 grid gap-3 sm:grid-cols-3">
+          <legend class="sr-only">Plan</legend>
+          <label class="surface flex cursor-pointer items-center gap-3 p-4 has-checked:border-brand-500 has-checked:bg-brand-50 has-focus-visible:ring-2 has-focus-visible:ring-brand-500 dark:has-checked:bg-slate-800">
+            <input type="radio" name="plan" value="hobby" class="accent-brand-600" checked />
+            <span class="text-sm font-medium">Hobby</span>
+          </label>
+          <label class="surface flex cursor-pointer items-center gap-3 p-4 has-checked:border-brand-500 has-checked:bg-brand-50 has-focus-visible:ring-2 has-focus-visible:ring-brand-500 dark:has-checked:bg-slate-800">
+            <input type="radio" name="plan" value="team" class="accent-brand-600" />
+            <span class="text-sm font-medium">Team</span>
+          </label>
+          <label class="surface flex cursor-pointer items-center gap-3 p-4 has-checked:border-brand-500 has-checked:bg-brand-50 has-focus-visible:ring-2 has-focus-visible:ring-brand-500 dark:has-checked:bg-slate-800">
+            <input type="radio" name="plan" value="enterprise" class="accent-brand-600" />
+            <span class="text-sm font-medium">Enterprise</span>
+          </label>
+        </fieldset>
+      </section>
+
+      <!-- Stage 3.6: aria-* and data-* variants. JavaScript flips one attribute; CSS does the rest. -->
+      <section aria-labelledby="aria-title">
+        <h2 id="aria-title" class="text-xl font-bold">aria-* and data-*</h2>
+        <div class="mt-4 max-w-md surface">
+          <button type="button" id="faq-toggle" aria-expanded="false" aria-controls="faq-panel"
+            class="group flex w-full items-center justify-between p-4 text-left text-sm font-semibold">
+            Why does a dynamic class name not work?
+            <svg aria-hidden="true" class="size-4 transition-transform group-aria-expanded:rotate-180 motion-reduce:transition-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-panel" data-state="closed" class="px-4 pb-4 text-sm text-slate-600 data-[state=closed]:hidden dark:text-slate-400">
+            The scanner reads files as text. A class assembled at runtime never appears in full, so no rule is generated for it.
+          </div>
+        </div>
+
+        <!-- A status badge whose class comes from data. The full class names live in a lookup
+             table, and @source inline() in src/app.css guarantees they are generated. -->
+        <p class="mt-4 text-sm">Deploy status: <span id="status-badge" class="rounded-full px-2.5 py-0.5 text-xs font-semibold text-white">unknown</span></p>
+      </section>
+
+      <!-- Stage 3.7: container queries. The same card, placed in a narrow and a wide container. -->
+      <section aria-labelledby="cq-title">
+        <h2 id="cq-title" class="text-xl font-bold">@container</h2>
+        <div class="mt-4 grid gap-4 lg:grid-cols-[18rem_1fr]">
+          <div class="@container">
+            <article class="surface flex flex-col gap-3 p-4 @md:flex-row @md:items-center">
+              <div class="aspect-square w-full rounded-lg bg-brand-500 @md:w-24"></div>
+              <p class="text-sm">Narrow container: stacked layout.</p>
+            </article>
+          </div>
+          <div class="@container">
+            <article class="surface flex flex-col gap-3 p-4 @md:flex-row @md:items-center">
+              <div class="aspect-square w-full rounded-lg bg-brand-500 @md:w-24"></div>
+              <p class="text-sm">Wide container: row layout, decided by the container width, not the viewport.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 3 exercise solution: a toggle switch built from peer-checked -->
+      <section id="exercise-3" aria-labelledby="switch-title">
+        <h2 id="switch-title" class="text-xl font-bold">Exercise: toggle switch</h2>
+        <label class="mt-4 inline-flex cursor-pointer items-center gap-3">
+          <input type="checkbox" class="peer sr-only" />
+          <span class="relative h-6 w-11 rounded-full bg-slate-300 transition-colors peer-checked:bg-brand-600 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2 after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:transition-transform after:content-[''] peer-checked:after:translate-x-5 dark:bg-slate-700"></span>
+          <span class="text-sm font-medium">Email alerts</span>
+        </label>
+      </section>
+    </main>
+
+    <script>
+      // Complete class names only: the scanner must be able to read each one as plain text.
+      const STATUS_CLASSES = { ok: "bg-status-ok", warn: "bg-status-warn", fail: "bg-status-fail" };
+      const badge = document.getElementById("status-badge");
+      const status = "ok";
+      badge.textContent = status;
+      badge.classList.add(STATUS_CLASSES[status]);
+
+      const toggle = document.getElementById("faq-toggle");
+      const panel = document.getElementById("faq-panel");
+      toggle.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!open));
+        panel.dataset.state = open ? "closed" : "open";
+      });
+    </script>
+  </body>
+</html>

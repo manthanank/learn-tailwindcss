@@ -1,21 +1,28 @@
 {
   "name": "learn-tailwindcss",
   "version": "1.0.0",
-  "description": "An exhaustive, production-grade Tailwind CSS v4 & modern utility design system masterclass.",
-  "main": "src/index.mjs",
+  "private": true,
+  "description": "Tailwind CSS v4 starter: plain HTML pages styled by a CSS-first Tailwind build, with build-output tests.",
   "type": "module",
   "scripts": {
-    "start": "node src/index.mjs",
-    "test": "node --test tests/tailwind.test.mjs"
+    "build": "tailwindcss -i ./src/app.css -o ./site/assets/app.css --minify",
+    "dev": "tailwindcss -i ./src/app.css -o ./site/assets/app.css --watch",
+    "test": "npm run build && node --test tests/build.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "tailwindcss": "4.3.3"
   },
   "keywords": [
     "tailwindcss",
     "css",
+    "html",
     "design-system",
-    "cva",
-    "tailwind-merge",
-    "frontend"
+    "utility-first"
   ],
-  "author": "Manthan Ank",
+  "author": "Manthan Ankolekar",
   "license": "MIT"
 }
